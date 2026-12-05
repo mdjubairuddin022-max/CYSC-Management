@@ -1,48 +1,38 @@
-# CYSC Management PWA — সেটআপ নির্দেশিকা
+# CYSC Management — আপডেটেড PWA
 
-এটি একটি প্রাথমিক Android-friendly PWA। অনলাইনে ডেটা রাখতে Firebase Authentication ও Cloud Firestore ব্যবহার করা হয়েছে।
+এই সংস্করণটি আগের Firebase প্রজেক্ট ও একই ডেটা-কলেকশন ধরে আপডেট করা হয়েছে। অ্যাডমিন লগইন, সদস্য, মাসিক চাঁদা, বার্ষিক রিপোর্ট, পরিচালনা কমিটি, আয়-ব্যয় এবং নোটিশ অন্তর্ভুক্ত।
 
-## ১) Firebase প্রজেক্ট তৈরি
-1. https://console.firebase.google.com/ খুলে Google account দিয়ে প্রবেশ করুন।
-2. **Add project** চাপুন। নাম দিন `cysc-management` (অথবা পছন্দমতো)।
-3. প্রজেক্ট তৈরি হলে Project Overview থেকে Web app (</>) যোগ করুন।
-4. Firebase যে `firebaseConfig` দেখাবে, সেটি কপি করুন।
+## GitHub Pages-এ আপডেট
+1. আগে করা ZIP ব্যাকআপটি রেখে দিন।
+2. ZIP খুলে `CYSC-Management-main` ফোল্ডারের ভেতরের সব ফাইল/ফোল্ডার নির্বাচন করুন।
+3. GitHub repository-তে যান → Add file → Upload files।
+4. ZIP-এর ভেতরের ফাইলগুলো repository root-এ আপলোড করুন (ভেতরে আরেকটি `CYSC-Management-main` ফোল্ডার তৈরি করবেন না)।
+5. একই নামের ফাইল থাকলে Replace/overwrite করুন, `assets` ফোল্ডারটিও আপলোড করুন।
+6. Commit changes দিন। GitHub Pages আপডেট হতে কয়েক মিনিট লাগতে পারে।
 
-## ২) Authentication চালু
-1. Build → Authentication → Get started।
-2. Sign-in method → Email/Password → Enable → Save।
-3. Users ট্যাবে একজন অ্যাডমিন ইউজার তৈরি করুন (ইমেইল ও শক্তিশালী পাসওয়ার্ড)।
-4. তৈরি হওয়া ইউজারের UID কপি করুন।
+## Firebase
+- `app.js`-এ আগের Firebase Web App config রাখা হয়েছে।
+- আগের Firebase Authentication Email/Password অ্যাকাউন্ট ব্যবহার করুন।
+- আগের Firestore Rules যদি আপনার অ্যাডমিন UID-কে অনুমতি দেয়, নতুন কোনো Rules পরিবর্তন দরকার নেই।
+- নতুন `monthlyAssessments` ও `committee` collection অ্যাপ প্রথমবার ব্যবহারের সময় নিজে তৈরি করবে। Firestore Rules-এ অ্যাডমিনের write/read অনুমতি থাকতে হবে।
 
-## ৩) Firestore চালু ও নিরাপত্তা
-1. Build → Firestore Database → Create database।
-2. Database তৈরি হলে Rules ট্যাবে `firestore.rules` ফাইলের নিয়ম বসান।
-3. `PASTE_ADMIN_UID_HERE`-এর জায়গায় অ্যাডমিনের আসল UID বসিয়ে Publish করুন।
-4. এই নিয়মে শুধু ওই UID-র লগইন করা অ্যাকাউন্ট ডেটা পড়তে/লিখতে পারবে। UID কাউকে প্রকাশ করবেন না।
+## ফিচার
+- Welcome animation ও অ্যাডমিন লগইন
+- সদস্য যোগ, সম্পাদনা, সক্রিয়/নিষ্ক্রিয় করা
+- পদবি অনুযায়ী ডিফল্ট মাসিক চাঁদা; সদস্যভিত্তিক অঙ্ক সম্পাদনযোগ্য
+- মাসভিত্তিক নির্ধারিত চাঁদা snapshot, আদায়, বকেয়া ও পরিশোধিত তালিকা
+- মাসিক ড্যাশবোর্ড এবং বছরভিত্তিক জানুয়ারি–ডিসেম্বর কালেকশন
+- পরিচালনা কমিটি দেখা ও অ্যাডমিনের মাধ্যমে সম্পাদনা
+- আয়-ব্যয়, ক্লাবের স্থিতি ও সদস্য সঞ্চয় তহবিলের হিসাব
+- Print; Print dialog থেকে Save as PDF নির্বাচন করা যায়
+- বার্ষিক/আয়-ব্যয় Excel ও CSV export
+- মোবাইল-উপযোগী রঙিন ডিজাইন ও PWA
 
-## ৪) অ্যাপে Firebase config বসানো
-`app.js` ফাইল খুলে `firebaseConfig`-এর ছয়টি placeholder Firebase Console-এর Web app config দিয়ে বদলান:
-- apiKey
-- authDomain
-- projectId
-- storageBucket
-- messagingSenderId
-- appId
-
-Firebase web config সাধারণত ওয়েব অ্যাপে ব্যবহারের জন্য প্রকাশ্য identifier; আসল নিরাপত্তা Firestore Rules ও Authentication-এ।
-
-## ৫) অনলাইনে প্রকাশ (ফ্রি শুরু)
-PWA install ও Service Worker ঠিকভাবে কাজ করাতে HTTPS hosting দরকার। Firebase Hosting-এর Spark plan দিয়ে শুরু করা যায়:
-1. কম্পিউটারে Node.js ও Firebase CLI ইনস্টল করুন।
-2. `npm install -g firebase-tools`
-3. এই ফোল্ডারে terminal খুলে `firebase login`
-4. `firebase init hosting` চালিয়ে বর্তমান ফোল্ডারকে public directory নির্বাচন করুন; single-page app = No।
-5. `firebase deploy` চালান।
-6. পাওয়া `https://...web.app` ঠিকানাটি Android Chrome-এ খুলুন → ⋮ → **Add to Home screen** / **Install app**।
-
-## গুরুত্বপূর্ণ সীমাবদ্ধতা
-- এই সংস্করণটি প্রাথমিক MVP: সদস্য যোগ, চাঁদা এন্ট্রি, আয়/ব্যয় এন্ট্রি ও নোটিশ সংরক্ষণ করে।
-- এখনো সদস্য সম্পাদনা/মুছে ফেলা, বকেয়া স্বয়ংক্রিয় হিসাব, Excel/PDF export, audit log, multi-admin roles এবং শক্তিশালী backup workflow যোগ করা হয়নি।
-- প্রথমে পরীক্ষামূলক ডেটা দিয়ে পরীক্ষা করুন। বাস্তব আর্থিক তথ্য দেওয়ার আগে Rules, অ্যাডমিন UID এবং ব্যাকআপ যাচাই করুন।
-- Firebase-এর বিনামূল্যের প্ল্যানে ব্যবহার ও স্টোরেজ সীমা আছে; সীমা পরিবর্তিত হতে পারে।
-- অ্যাডমিন পাসওয়ার্ড কাউকে দেবেন না। হারিয়ে গেলে Firebase Authentication থেকে password reset করুন।
+## গুরুত্বপূর্ণ হিসাবের নিয়ম
+- মাসিক ড্যাশবোর্ডে শুধু `dues` collection-এর মাসিক চাঁদা যোগ হয়; আয়-ব্যয় বা সঞ্চয় সেখানে যোগ হয় না।
+- `monthlyAssessments`-এ সদস্য ও মাসের নির্ধারিত চাঁদা snapshot রাখা হয়, তাই পরের মাসে সদস্যের ফি বদলালেও আগের মাসের snapshot বদলাবে না।
+- পুরোনো মাসের জন্য snapshot আগে তৈরি না থাকলে, সেই মাস প্রথমবার খোলার সময় তখনকার সদস্য ফি দিয়ে snapshot তৈরি হবে। তাই পুরোনো মাসের ফি বদলে থাকলে সেটি ঐতিহাসিক প্রকৃত ফি নাও হতে পারে—প্রথম ব্যবহারের আগে পুরোনো মাস যাচাই করুন।
+- বার্ষিক রিপোর্ট ক্যালেন্ডার বছর (জানুয়ারি–ডিসেম্বর) অনুসারে।
+- PDF আলাদা ফাইল জেনারেটর নয়; ব্রাউজারের Print dialog থেকে Save as PDF ব্যবহার করুন।
+- Excel export-এর জন্য ইন্টারনেট ও SheetJS CDN দরকার; সমস্যা হলে CSV ব্যবহার করুন।
+- Firebase Spark plan-এ ব্যবহারের সীমা আছে। সম্পূর্ণ বাস্তব হিসাবের আগে অল্প কিছু পরীক্ষামূলক এন্ট্রি দিয়ে যাচাই করুন।
